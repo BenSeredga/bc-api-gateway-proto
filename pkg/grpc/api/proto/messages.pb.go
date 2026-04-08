@@ -3101,6 +3101,7 @@ type CreateWithdrawOrderRequest struct {
 	Amount                  uint64                 `protobuf:"varint,6,opt,name=Amount,proto3" json:"Amount,omitempty"`
 	ConfirmationsCount      uint32                 `protobuf:"varint,7,opt,name=ConfirmationsCount,proto3" json:"ConfirmationsCount,omitempty"`
 	CallbackURL             string                 `protobuf:"bytes,8,opt,name=CallbackURL,proto3" json:"CallbackURL,omitempty"`
+	WalletIdentifier        *WalletIdentity        `protobuf:"bytes,9,opt,name=WalletIdentifier,proto3" json:"WalletIdentifier,omitempty"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -3189,6 +3190,13 @@ func (x *CreateWithdrawOrderRequest) GetCallbackURL() string {
 		return x.CallbackURL
 	}
 	return ""
+}
+
+func (x *CreateWithdrawOrderRequest) GetWalletIdentifier() *WalletIdentity {
+	if x != nil {
+		return x.WalletIdentifier
+	}
+	return nil
 }
 
 type CreateWithdrawOrderResponse struct {
@@ -4823,7 +4831,7 @@ const file_messages_proto_rawDesc = "" +
 	"\x16CreateCurrencyResponse\x12:\n" +
 	"\x11NetworkIdentifier\x18\x01 \x01(\x0e2\f.api.NetworkR\x11NetworkIdentifier\x12=\n" +
 	"\x12ProviderIdentifier\x18\x02 \x01(\x0e2\r.api.ProviderR\x12ProviderIdentifier\x125\n" +
-	"\fCurrencyInfo\x18\x03 \x01(\v2\x11.api.CurrencyInfoR\fCurrencyInfo\"\xdd\x03\n" +
+	"\fCurrencyInfo\x18\x03 \x01(\v2\x11.api.CurrencyInfoR\fCurrencyInfo\"\x9e\x04\n" +
 	"\x1aCreateWithdrawOrderRequest\x12:\n" +
 	"\x11NetworkIdentifier\x18\x01 \x01(\x0e2\f.api.NetworkR\x11NetworkIdentifier\x12E\n" +
 	"\x12CurrencyIdentifier\x18\x02 \x01(\v2\x15.api.CurrencyIdentityR\x12CurrencyIdentifier\x12P\n" +
@@ -4832,7 +4840,8 @@ const file_messages_proto_rawDesc = "" +
 	"\x17ExternalOrderIdentifier\x18\x05 \x01(\tR\x17ExternalOrderIdentifier\x12\x16\n" +
 	"\x06Amount\x18\x06 \x01(\x04R\x06Amount\x12.\n" +
 	"\x12ConfirmationsCount\x18\a \x01(\rR\x12ConfirmationsCount\x12 \n" +
-	"\vCallbackURL\x18\b \x01(\tR\vCallbackURL\"[\n" +
+	"\vCallbackURL\x18\b \x01(\tR\vCallbackURL\x12?\n" +
+	"\x10WalletIdentifier\x18\t \x01(\v2\x13.api.WalletIdentityR\x10WalletIdentifier\"[\n" +
 	"\x1bCreateWithdrawOrderResponse\x12<\n" +
 	"\x0fOrderIdentifier\x18\x01 \x01(\v2\x12.api.OrderIdentifyR\x0fOrderIdentifier\"\x9d\x02\n" +
 	"\x19AddAccountCurrencyRequest\x12:\n" +
@@ -5159,60 +5168,61 @@ var file_messages_proto_depIdxs = []int32{
 	12,  // 72: api.CreateWithdrawOrderRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
 	14,  // 73: api.CreateWithdrawOrderRequest.EstimateFeeIdentifier:type_name -> api.EstimationFeeIdentity
 	18,  // 74: api.CreateWithdrawOrderRequest.AddressToIdentifier:type_name -> api.AddressIdentity
-	15,  // 75: api.CreateWithdrawOrderResponse.OrderIdentifier:type_name -> api.OrderIdentify
-	0,   // 76: api.AddAccountCurrencyRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 77: api.AddAccountCurrencyRequest.ProviderIdentifier:type_name -> api.Provider
-	10,  // 78: api.AddAccountCurrencyRequest.AccountIdentity:type_name -> api.AccountIdentity
-	12,  // 79: api.AddAccountCurrencyRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
-	0,   // 80: api.AddAccountCurrencyResponse.NetworkIdentifier:type_name -> api.Network
-	1,   // 81: api.AddAccountCurrencyResponse.ProviderIdentifier:type_name -> api.Provider
-	32,  // 82: api.AddAccountCurrencyResponse.AccountInfo:type_name -> api.AccountInfo
-	33,  // 83: api.AddAccountCurrencyResponse.CurrencyInfoList:type_name -> api.CurrencyInfo
-	0,   // 84: api.GetWalletsRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 85: api.GetWalletsRequest.ProviderIdentifier:type_name -> api.Provider
-	13,  // 86: api.GetWalletsRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	35,  // 87: api.GetWalletsResponse.WalletInfoList:type_name -> api.WalletInfo
-	33,  // 88: api.GetCurrenciesResponse.CurrencyInfo:type_name -> api.CurrencyInfo
-	35,  // 89: api.GetAllWalletsResponse.WalletInfoList:type_name -> api.WalletInfo
-	0,   // 90: api.GetDepositAddressRequest.NetworkIdentifier:type_name -> api.Network
-	12,  // 91: api.GetDepositAddressRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
-	18,  // 92: api.GetDepositAddressResponse.AddressToIdentifier:type_name -> api.AddressIdentity
-	0,   // 93: api.GetDepositAddressResponse.NetworkIdentifier:type_name -> api.Network
-	0,   // 94: api.GetEstimationFeeRequest.NetworkIdentifier:type_name -> api.Network
-	12,  // 95: api.GetEstimationFeeRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
-	18,  // 96: api.GetEstimationFeeRequest.AddressToIdentifier:type_name -> api.AddressIdentity
-	0,   // 97: api.GetEstimationFeeResponse.NetworkIdentifier:type_name -> api.Network
-	14,  // 98: api.GetEstimationFeeResponse.EstimationFeeIdentifier:type_name -> api.EstimationFeeIdentity
-	34,  // 99: api.GetEstimationFeeResponse.FeeInfo:type_name -> api.FeeInfo
-	0,   // 100: api.GetWalletBalanceRequest.NetworkIdentifier:type_name -> api.Network
-	12,  // 101: api.GetWalletBalanceRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
-	11,  // 102: api.GetWalletBalanceRequest.WalletIdentifier:type_name -> api.WalletIdentity
-	0,   // 103: api.GetWalletBalanceResponse.NetworkIdentifier:type_name -> api.Network
-	18,  // 104: api.GetWalletBalanceResponse.AddressToIdentifier:type_name -> api.AddressIdentity
-	28,  // 105: api.GetWalletBalanceResponse.BalanceInfo:type_name -> api.Amount
-	0,   // 106: api.GetOrderInfoRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 107: api.GetOrderInfoRequest.ProviderIdentifier:type_name -> api.Provider
-	15,  // 108: api.GetOrderInfoRequest.OrderIdentifier:type_name -> api.OrderIdentify
-	13,  // 109: api.GetOrderInfoRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	37,  // 110: api.GetOrderInfoResponse.OrderInfo:type_name -> api.OrderInfo
-	0,   // 111: api.GetOrderListByLimitAndOffsetRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 112: api.GetOrderListByLimitAndOffsetRequest.ProviderIdentifier:type_name -> api.Provider
-	13,  // 113: api.GetOrderListByLimitAndOffsetRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	37,  // 114: api.GetOrderListByLimitAndOffsetResponse.OrderInfoList:type_name -> api.OrderInfo
-	29,  // 115: api.GetOrderListByTimeRangeRequest.TimeRange:type_name -> api.TimeRangeRequest
-	13,  // 116: api.GetOrderListByTimeRangeRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	37,  // 117: api.GetOrderListByTimeRangeResponse.OrderInfoList:type_name -> api.OrderInfo
-	0,   // 118: api.GetEventListRequest.NetworkIdentifier:type_name -> api.Network
-	1,   // 119: api.GetEventListRequest.ProviderIdentifier:type_name -> api.Provider
-	15,  // 120: api.GetEventListRequest.OrderIdentifier:type_name -> api.OrderIdentify
-	13,  // 121: api.GetEventListRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
-	38,  // 122: api.GetEventListResponse.EventInfoList:type_name -> api.EventInformation
-	31,  // 123: api.BcTxInfo.OperationsEntry.value:type_name -> api.OperationsList
-	124, // [124:124] is the sub-list for method output_type
-	124, // [124:124] is the sub-list for method input_type
-	124, // [124:124] is the sub-list for extension type_name
-	124, // [124:124] is the sub-list for extension extendee
-	0,   // [0:124] is the sub-list for field type_name
+	11,  // 75: api.CreateWithdrawOrderRequest.WalletIdentifier:type_name -> api.WalletIdentity
+	15,  // 76: api.CreateWithdrawOrderResponse.OrderIdentifier:type_name -> api.OrderIdentify
+	0,   // 77: api.AddAccountCurrencyRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 78: api.AddAccountCurrencyRequest.ProviderIdentifier:type_name -> api.Provider
+	10,  // 79: api.AddAccountCurrencyRequest.AccountIdentity:type_name -> api.AccountIdentity
+	12,  // 80: api.AddAccountCurrencyRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
+	0,   // 81: api.AddAccountCurrencyResponse.NetworkIdentifier:type_name -> api.Network
+	1,   // 82: api.AddAccountCurrencyResponse.ProviderIdentifier:type_name -> api.Provider
+	32,  // 83: api.AddAccountCurrencyResponse.AccountInfo:type_name -> api.AccountInfo
+	33,  // 84: api.AddAccountCurrencyResponse.CurrencyInfoList:type_name -> api.CurrencyInfo
+	0,   // 85: api.GetWalletsRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 86: api.GetWalletsRequest.ProviderIdentifier:type_name -> api.Provider
+	13,  // 87: api.GetWalletsRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	35,  // 88: api.GetWalletsResponse.WalletInfoList:type_name -> api.WalletInfo
+	33,  // 89: api.GetCurrenciesResponse.CurrencyInfo:type_name -> api.CurrencyInfo
+	35,  // 90: api.GetAllWalletsResponse.WalletInfoList:type_name -> api.WalletInfo
+	0,   // 91: api.GetDepositAddressRequest.NetworkIdentifier:type_name -> api.Network
+	12,  // 92: api.GetDepositAddressRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
+	18,  // 93: api.GetDepositAddressResponse.AddressToIdentifier:type_name -> api.AddressIdentity
+	0,   // 94: api.GetDepositAddressResponse.NetworkIdentifier:type_name -> api.Network
+	0,   // 95: api.GetEstimationFeeRequest.NetworkIdentifier:type_name -> api.Network
+	12,  // 96: api.GetEstimationFeeRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
+	18,  // 97: api.GetEstimationFeeRequest.AddressToIdentifier:type_name -> api.AddressIdentity
+	0,   // 98: api.GetEstimationFeeResponse.NetworkIdentifier:type_name -> api.Network
+	14,  // 99: api.GetEstimationFeeResponse.EstimationFeeIdentifier:type_name -> api.EstimationFeeIdentity
+	34,  // 100: api.GetEstimationFeeResponse.FeeInfo:type_name -> api.FeeInfo
+	0,   // 101: api.GetWalletBalanceRequest.NetworkIdentifier:type_name -> api.Network
+	12,  // 102: api.GetWalletBalanceRequest.CurrencyIdentifier:type_name -> api.CurrencyIdentity
+	11,  // 103: api.GetWalletBalanceRequest.WalletIdentifier:type_name -> api.WalletIdentity
+	0,   // 104: api.GetWalletBalanceResponse.NetworkIdentifier:type_name -> api.Network
+	18,  // 105: api.GetWalletBalanceResponse.AddressToIdentifier:type_name -> api.AddressIdentity
+	28,  // 106: api.GetWalletBalanceResponse.BalanceInfo:type_name -> api.Amount
+	0,   // 107: api.GetOrderInfoRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 108: api.GetOrderInfoRequest.ProviderIdentifier:type_name -> api.Provider
+	15,  // 109: api.GetOrderInfoRequest.OrderIdentifier:type_name -> api.OrderIdentify
+	13,  // 110: api.GetOrderInfoRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	37,  // 111: api.GetOrderInfoResponse.OrderInfo:type_name -> api.OrderInfo
+	0,   // 112: api.GetOrderListByLimitAndOffsetRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 113: api.GetOrderListByLimitAndOffsetRequest.ProviderIdentifier:type_name -> api.Provider
+	13,  // 114: api.GetOrderListByLimitAndOffsetRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	37,  // 115: api.GetOrderListByLimitAndOffsetResponse.OrderInfoList:type_name -> api.OrderInfo
+	29,  // 116: api.GetOrderListByTimeRangeRequest.TimeRange:type_name -> api.TimeRangeRequest
+	13,  // 117: api.GetOrderListByTimeRangeRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	37,  // 118: api.GetOrderListByTimeRangeResponse.OrderInfoList:type_name -> api.OrderInfo
+	0,   // 119: api.GetEventListRequest.NetworkIdentifier:type_name -> api.Network
+	1,   // 120: api.GetEventListRequest.ProviderIdentifier:type_name -> api.Provider
+	15,  // 121: api.GetEventListRequest.OrderIdentifier:type_name -> api.OrderIdentify
+	13,  // 122: api.GetEventListRequest.MerchantIdentifier:type_name -> api.MerchantIdentity
+	38,  // 123: api.GetEventListResponse.EventInfoList:type_name -> api.EventInformation
+	31,  // 124: api.BcTxInfo.OperationsEntry.value:type_name -> api.OperationsList
+	125, // [125:125] is the sub-list for method output_type
+	125, // [125:125] is the sub-list for method input_type
+	125, // [125:125] is the sub-list for extension type_name
+	125, // [125:125] is the sub-list for extension extendee
+	0,   // [0:125] is the sub-list for field type_name
 }
 
 func init() { file_messages_proto_init() }

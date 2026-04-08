@@ -576,6 +576,7 @@ Messages (requests and responses) for creating
 | Amount | [uint64](#uint64) |  |  |
 | ConfirmationsCount | [uint32](#uint32) |  |  |
 | CallbackURL | [string](#string) |  |  |
+| WalletIdentifier | [WalletIdentity](#api-WalletIdentity) |  |  |
 
 
 

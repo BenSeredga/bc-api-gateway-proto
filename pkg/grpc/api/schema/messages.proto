@@ -364,6 +364,7 @@ message CreateWithdrawOrderRequest {
   uint64 Amount = 6;
   uint32 ConfirmationsCount = 7;
   string CallbackURL = 8;
+  WalletIdentity WalletIdentifier = 9;
 }
 
 message CreateWithdrawOrderResponse {
